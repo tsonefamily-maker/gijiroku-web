@@ -1,0 +1,25 @@
+:root { --ink:#16202B; --sub:#4A5A6E; --rule:#D3DAE2; --bg:#F2F4F6; --panel:#fff; --accent:#B65E12; --warn:#9E3B2C; --warn-bg:#F6E1DD; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.7 "Yu Gothic","Hiragino Sans",system-ui,sans-serif; }
+header, main { max-width:880px; margin:0 auto; padding:0 16px; }
+header { padding-top:24px; }
+h1 { margin:0; font-size:26px; } h1 small { font-size:13px; color:var(--sub); font-weight:normal; }
+h2 { font-size:18px; margin:0 0 10px; }
+.sub { color:var(--sub); margin:4px 0 16px; }
+.card, .notice { background:var(--panel); border:1px solid var(--rule); padding:16px 18px; margin:0 0 16px; }
+.notice, dialog { border-left:4px solid var(--warn); }
+.notice { background:var(--warn-bg); }
+.row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:8px 0; }
+button, .file, select { font:inherit; padding:8px 14px; border:1px solid var(--rule); background:#fff; cursor:pointer; min-height:44px; }
+button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+button:disabled { opacity:.45; cursor:default; }
+.file input { display:none; }
+.small { font-size:13px; color:var(--sub); }
+.warn { color:var(--warn); font-weight:bold; }
+.mono { font-family:ui-monospace,Menlo,monospace; }
+.progress { height:10px; background:#E9EDF1; margin:10px 0; } #bar { height:100%; width:0; background:var(--accent); transition:width .3s; }
+textarea { width:100%; font:15px/1.7 inherit; padding:10px; border:1px solid var(--rule); }
+table { border-collapse:collapse; width:100%; font-size:13px; } th, td { border-bottom:1px solid var(--rule); padding:4px 6px; text-align:left; }
+dialog { max-width:520px; border:1px solid var(--rule); border-left:4px solid var(--warn); padding:20px; }
+dialog::backdrop { background:rgba(0,0,0,.35); }
+audio { width:100%; margin-top:8px; }

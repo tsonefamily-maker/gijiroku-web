@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>議事録 WEB版(試作)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>議事録 WEB版 <small>試作 v0.1</small></h1>
+  <p class="sub">録音から文字起こしまでを、このブラウザの中だけで行います。</p>
+</header>
+
+<main>
+  <section class="notice" id="notice">
+    <h2>はじめにお読みください</h2>
+    <ul>
+      <li><b>完全にサーバー無しで動き、音声は端末から出ません。</b></li>
+      <li><b>60分の会議は時間がかかり、iPadでは厳しく、話者分離はほぼ使えません。</b></li>
+      <li><b>PCで動かすことを推奨します。</b></li>
+    </ul>
+    <p class="small">初回だけ、文字起こしのモデル(数百MB)を読み込みます。2回目からは端末に残ったものを使います。モデルの読み込みで送るのはモデルの名前だけで、音声や文字は送りません。</p>
+  </section>
+
+  <section class="card">
+    <h2>1. 音声を用意する</h2>
+    <div class="row">
+      <button id="recBtn" class="primary">● 録音を始める</button>
+      <span id="recTime" class="mono"></span>
+    </div>
+    <div class="row">
+      <label class="file">音声ファイルを選ぶ
+        <input type="file" id="fileInput" accept="audio/*,video/mp4,.m4a,.mp3,.wav,.webm,.aac,.ogg">
+      </label>
+    </div>
+    <p id="audioInfo" class="small"></p>
+    <audio id="player" controls hidden></audio>
+  </section>
+
+  <section class="card">
+    <h2>2. 文字起こし</h2>
+    <div class="row">
+      <label>モデル
+        <select id="model">
+          <option value="onnx-community/whisper-base">base(速い・精度低め)</option>
+          <option value="onnx-community/whisper-small" selected>small(標準)</option>
+          <option value="onnx-community/whisper-large-v3-turbo">large-v3-turbo(高精度・PCのGPU向け)</option>
+        </select>
+      </label>
+      <label>処理
+        <select id="device">
+          <option value="auto" selected>自動(GPUがあればGPU)</option>
+          <option value="webgpu">GPU(WebGPU)</option>
+          <option value="wasm">CPU(WebAssembly)</option>
+        </select>
+      </label>
+    </div>
+    <div class="row">
+      <button id="startBtn" class="primary" disabled>文字起こしを始める</button>
+      <button id="stopBtn" disabled>止める</button>
+    </div>
+    <div class="progress"><div id="bar"></div></div>
+    <p id="status" class="small mono"></p>
+  </section>
+
+  <section class="card">
+    <h2>3. 結果</h2>
+    <textarea id="out" rows="16" placeholder="ここに文字起こしが出ます。直接直せます。"></textarea>
+    <div class="row">
+      <button id="saveTxt">テキストで保存</button>
+      <button id="saveMd">Markdownで保存</button>
+      <button id="copyBtn">コピー</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>速さの記録</h2>
+    <p class="small">端末ごとの速さを比べるための記録です。この端末のブラウザの中にだけ残ります。</p>
+    <table id="bench"><thead><tr><th>日時</th><th>端末</th><th>処理</th><th>モデル</th><th>音声</th><th>かかった時間</th><th>倍速</th></tr></thead><tbody></tbody></table>
+    <div class="row"><button id="copyBench">記録をコピー</button><button id="clearBench">記録を消す</button></div>
+  </section>
+</main>
+
+<dialog id="confirm">
+  <h2>文字起こしを始める前に</h2>
+  <ul>
+    <li><b>完全にサーバー無しで動き、音声は端末から出ません。</b></li>
+    <li><b>60分の会議は時間がかかり、iPadでは厳しく、話者分離はほぼ使えません。</b></li>
+    <li><b>PCで動かすことを推奨します。</b></li>
+  </ul>
+  <p id="confirmExtra" class="warn"></p>
+  <p class="small">処理中はこの画面を閉じたり、端末をスリープさせたりしないでください。</p>
+  <form method="dialog" class="row">
+    <button value="cancel">やめる</button>
+    <button value="ok" class="primary">始める</button>
+  </form>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
